@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum StudyType {
+  teoria
+  questoes
+  revisao
+}
+
+enum StudyStatus {
+  active
+  paused
+  finished
+}
+
+model Collection {
+  id         Int        @id @default(autoincrement())
+  name       String     @db.VarChar(255)
+  created_at DateTime   @default(now()) @db.Timestamp(6)
+  updated_at DateTime   @default(now()) @updatedAt @db.Timestamp(6)
+  notebooks  Notebook[]
+
+  @@map("collections")
+}
+
+model Notebook {
+  id            Int             @id @default(autoincrement())
+  name          String          @db.VarChar(255)
+  collection_id Int
+  created_at    DateTime        @default(now()) @db.Timestamp(6)
+  updated_at    DateTime        @default(now()) @updatedAt @db.Timestamp(6)
+  collection    Collection      @relation(fields: [collection_id], references: [id], onDelete: Cascade)
+  topics        Topic[]
+  sessions      StudySession[]
+
+  @@index([collection_id])
+  @@map("notebooks")
+}
+
+model Topic {
+  id            Int      @id @default(autoincrement())
+  name          String   @db.VarChar(255)
+  content       String?  @db.Text
+  is_completed  Boolean  @default(false)
+  notebook_id   Int
+  created_at    DateTime @default(now()) @db.Timestamp(6)
+  updated_at    DateTime @default(now()) @updatedAt @db.Timestamp(6)
+  notebook      Notebook @relation(fields: [notebook_id], references: [id], onDelete: Cascade)
+
+  @@index([notebook_id])
+  @@map("topics")
+}
+
+model StudySession {
+  id               Int         @id @default(autoincrement())
+  type             StudyType
+  status           StudyStatus @default(active)
+  duration_seconds Int         @default(0)
+  active_since     DateTime?   @db.Timestamp(6)
+  finished_at      DateTime?   @db.Timestamp(6)
+  notebook_id      Int
+  created_at       DateTime    @default(now()) @db.Timestamp(6)
+  updated_at       DateTime    @default(now()) @updatedAt @db.Timestamp(6)
+  notebook         Notebook    @relation(fields: [notebook_id], references: [id], onDelete: Cascade)
+
+  @@index([notebook_id])
+  @@map("study_sessions")
+}
