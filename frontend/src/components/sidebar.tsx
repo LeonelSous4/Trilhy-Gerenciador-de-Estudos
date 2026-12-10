@@ -93,12 +93,12 @@ export function Sidebar({ paginaAtiva, onMudarPagina, metaHoras, atualizacao }: 
 
           <button className="flex w-full items-center gap-2.5 rounded-[12px] px-3 py-2.5 text-left text-[13.5px] text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)] transition duration-150 font-medium">
             <History className="h-[18px] w-[18px]" />
-            Histórico
+            Em Breve
           </button>
 
           <button className="flex w-full items-center gap-2.5 rounded-[12px] px-3 py-2.5 text-left text-[13.5px] text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)] transition duration-150 font-medium">
             <BarChart2 className="h-[18px] w-[18px]" />
-            Estatísticas
+            Em Breve
           </button>
         </nav>
 
@@ -110,12 +110,12 @@ export function Sidebar({ paginaAtiva, onMudarPagina, metaHoras, atualizacao }: 
         <div className="space-y-1">
           <button className="flex w-full items-center gap-2.5 rounded-[12px] px-3 py-2.5 text-left text-[13.5px] text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)] transition duration-150 font-medium">
             <Settings className="h-[18px] w-[18px]" />
-            Configurações
+            Em Breve
           </button>
 
           <button className="flex w-full items-center gap-2.5 rounded-[12px] px-3 py-2.5 text-left text-[13.5px] text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)] transition duration-150 font-medium">
             <HelpCircle className="h-[18px] w-[18px]" />
-            Ajuda
+            Em Breve
           </button>
         </div>
 
