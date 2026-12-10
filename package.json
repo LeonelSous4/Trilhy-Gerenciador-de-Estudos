@@ -6,9 +6,11 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "start": "prisma migrate deploy && tsx src/server.ts",
+    "test": "tsx --test src/__tests__/collections.spec.ts src/__tests__/notebooks.spec.ts src/__tests__/topics.spec.ts src/__tests__/studySessions.spec.ts",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
+    "db:seed": "tsx prisma/seed.ts",
     "postinstall": "prisma generate"
   },
   "author": "Leonel Sousa",
