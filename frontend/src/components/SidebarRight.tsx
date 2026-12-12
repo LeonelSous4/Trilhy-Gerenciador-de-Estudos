@@ -82,8 +82,8 @@ export function SidebarRight({ atualizacao }: SidebarRightProps) {
     <aside className="w-full shrink-0 border-t border-[var(--line)] bg-[var(--shell)] p-4 sm:p-5 xl:w-[320px] xl:border-l xl:border-t-0">
       <div className="space-y-5">
         <section className="flex items-center gap-3">
-          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--brand)] text-[13px] font-extrabold text-[var(--on-brand)]">LN</div>
-          <div className="min-w-0 flex-1"><p className="truncate text-[14px] font-semibold text-[var(--ink)]">Leonel</p><p className="text-[12px] text-[var(--muted)]">Estudante</p></div>
+          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--brand)] text-[13px] font-extrabold text-[var(--on-brand)]">US</div>
+          <div className="min-w-0 flex-1"><p className="truncate text-[14px] font-semibold text-[var(--ink)]">Usuario</p><p className="text-[12px] text-[var(--muted)]">Estudante</p></div>
           <span className="flex h-8 items-center gap-1.5 rounded-full border border-[var(--line)] px-3 text-[11px] font-semibold text-[var(--muted)]"><UserRound className="h-3.5 w-3.5" />Perfil</span>
         </section>
 
