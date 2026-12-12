@@ -10,19 +10,31 @@ A plataforma permite estruturar os estudos em coleções, cadernos e tópicos, r
 
 > **Sobre a demo:** é uma demonstração pública, sem login, e os dados são compartilhados entre todos os visitantes. Como a API roda em plano gratuito, o primeiro acesso pode levar cerca de 1 minuto para o servidor "acordar".
 
-<!--
-Adicione prints em docs/screenshots/ e descomente:
+## 📸 Telas
 
-![Dashboard](docs/screenshots/dashboard.png)
-![Caderno](docs/screenshots/caderno.png)
--->
+### Dashboard
+
+| Tema escuro | Tema claro |
+|---|---|
+| ![Dashboard no tema escuro](images-readme/Dashboard-dark.png) | ![Dashboard no tema claro](images-readme/Dashboard-light.png) |
+
+### Página do caderno
+
+![Página do caderno com tópicos, resumo, cronômetro e histórico](images-readme/caderno.png)
+
+### Cronômetro
+
+![Cronômetro de estudo](images-readme/cronometro.png)
+
+### Coleções e cadernos
+
+![Coleções e cadernos](images-readme/colecoes-cadernos.png)
 
 ---
 
 ## ✨ Funcionalidades
 
-<img width="2800" height="1640" alt="mapa-mental" src="https://github.com/user-attachments/assets/8cbb783d-3e93-4808-803f-4f94fb71e7e7" />
-
+![Mapa mental das funcionalidades do Trilhy](images-readme/mapa-mental.png)
 
 - **Organização hierárquica:** crie coleções, cadernos e tópicos para estruturar seus estudos.
 - **Gerenciamento de tópicos:** registre assuntos, adicione anotações e acompanhe o progresso de conclusão.
@@ -96,8 +108,7 @@ O Trilhy utiliza uma arquitetura separada entre frontend e backend, com comunica
 
 Do clique do usuário até a interface atualizar: a requisição (azul) passa pelo Axios, pelo Express, pelas rotas e pelo controller, onde o Zod valida os dados. O Prisma consulta o PostgreSQL e a resposta (verde) volta ao frontend.
 
-<img width="3400" height="1420" alt="fluxo-trilhy" src="https://github.com/user-attachments/assets/0d6b9d71-7ae1-4dc8-9c55-31b05f3d89df" />
-
+![Fluxo de uma ação no Trilhy, do clique até a atualização da interface](images-readme/fluxo-trilhy.png)
 
 ### Organização dos dados
 
