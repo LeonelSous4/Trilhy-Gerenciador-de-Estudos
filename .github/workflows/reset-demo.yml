@@ -1,0 +1,28 @@
+name: Reset demo data
+
+on:
+  schedule:
+    # Runs daily at 06:00 BRT (09:00 UTC).
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+
+jobs:
+  reset-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Restore demo data
+        run: npm run db:seed -- --reset
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}

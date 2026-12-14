@@ -8,7 +8,7 @@ A plataforma permite estruturar os estudos em coleções, cadernos e tópicos, r
 
 🌐 **[Acessar aplicação](https://trilhy-gerenciador-de-estudos.vercel.app)**
 
-> **Sobre a demo:** é uma demonstração pública, sem login, e os dados são compartilhados entre todos os visitantes. Como a API roda em plano gratuito, o primeiro acesso pode levar cerca de 1 minuto para o servidor "acordar".
+> **Sobre a demo:** é uma demonstração pública, sem login, e os dados são compartilhados entre todos os visitantes. As alterações são temporárias: o banco é restaurado diariamente para os dados de demonstração. Não insira informações pessoais. Como a API roda em plano gratuito, o primeiro acesso pode levar cerca de 1 minuto para o servidor "acordar".
 
 ## 📸 Telas
 
@@ -151,6 +151,10 @@ A aplicação está distribuída em três serviços:
 **API:** https://trilhy-api.onrender.com
 
 > Observação: nos planos gratuitos utilizados, a API e o banco entram em inatividade. A primeira requisição depois de um tempo parado pode levar cerca de 1 minuto.
+
+### Restauração diária dos dados da demo
+
+O workflow `.github/workflows/reset-demo.yml` recria os dados de demonstração diariamente às 06:00 no horário de Brasília. Para ativá-lo no GitHub, configure `DATABASE_URL` como um Actions repository secret com a URL do banco de demonstração. O comando `npm run db:seed -- --reset` apaga todos os registros antes de recriar o seed; use esse banco exclusivamente para a demo. Também é possível executar a restauração manualmente pela aba **Actions** do GitHub.
 
 ## 🚀 Executando localmente
 
